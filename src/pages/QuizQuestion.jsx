@@ -3,6 +3,7 @@ import { useEffect, useContext } from "react";
 import { LoadQuestion } from "../components/LoadQuestion";
 import { Logo } from "../components/Logo";
 import { AppContext } from "../context/Appcontext";
+import { categories } from "../data/categories";
 
 function QuizQuestion({ setQuizQuestions, setQuizAnswers }) {
   const navigate = useNavigate();
@@ -10,7 +11,8 @@ function QuizQuestion({ setQuizQuestions, setQuizAnswers }) {
   useEffect(() => {
     if (username === null || username === undefined) navigate("/");
   }, [username, navigate]);
-  const categoryNames = { 19: "Mathematics", 22: "Geography", 18: "Computer", 21: "Sports", 17: "Science & Nature" };
+
+  const selectedCategory = categories.find((item) => item.id === Number(category));
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 py-6 sm:px-8">
@@ -23,7 +25,7 @@ function QuizQuestion({ setQuizQuestions, setQuizAnswers }) {
       </header>
       <div className="mb-5 text-center">
         <p className="text-xs font-semibold uppercase tracking-[2px] text-indigo-600">Your challenge</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">{categoryNames[category] || "Quiz time"}</h1>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">{selectedCategory?.name || "Quiz time"}</h1>
       </div>
       <LoadQuestion setQuizQuestions={setQuizQuestions} setQuizAnswers={setQuizAnswers} />
     </main>
