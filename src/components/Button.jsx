@@ -1,15 +1,8 @@
-// Button.jsx
-export function Button({id,disabled,text,selected,size,fontWeight,shadow,handle,scale,bg,hover}) {
-
-
+export function Button({ id, disabled, text, selected, size, fontWeight, shadow, handle, scale, bg, hover }) {
   return (
-   <button id={id}  onClick={handle} className={`block mt-2.5 p-2.5 ${fontWeight} bg-[#334155] cursor-pointer
-   hover:bg-[#475569] ${size} ${shadow} ${scale} disabled:opacity-50 disabled:cursor-not-allowed
-   rounded-[10px] transition-all duration-300 ${selected ? "bg-white text-black font-bold!" : ""} 
-   ${bg? "bg-white/0 text-black font-bold!" : ""}
-   ${hover? "hover:bg-white ease-in hover:text-black hover:scale-120 hover:shadow-[0_0_5px_5px_rgba(125,255,145,0.3)]": ""}
-   `}
-   
-   value={text} disabled={disabled}>{text}</button>
-  )
+    <button id={id} type="button" onClick={handle} disabled={disabled}
+      className={`flex min-h-11 items-center justify-center rounded-xl border px-4 py-2.5 text-sm transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-45 ${size || "w-full"} ${fontWeight || "font-medium"} ${shadow || ""} ${scale || "active:scale-[.98]"} ${selected ? "border-indigo-500 bg-indigo-50 text-indigo-800 ring-2 ring-indigo-100" : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/60"} ${bg ? "bg-indigo-600 text-white hover:bg-indigo-700" : ""} ${hover ? "hover:-translate-y-0.5" : ""}`}>
+      {text}
+    </button>
+  );
 }

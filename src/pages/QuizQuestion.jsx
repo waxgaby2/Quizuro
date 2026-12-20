@@ -1,32 +1,32 @@
-import { useLocation, useNavigate } from "react-router-dom";
-import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useEffect, useContext } from "react";
 import { LoadQuestion } from "../components/LoadQuestion";
 import { Logo } from "../components/Logo";
-import { useContext } from "react";
 import { AppContext } from "../context/Appcontext";
 
-function QuizQuestion({setQuizQuestions,setQuizAnswers}) {
- const {category}=useContext(AppContext)
-  const location = useLocation();
+function QuizQuestion({ setQuizQuestions, setQuizAnswers }) {
   const navigate = useNavigate();
-const {username}=useContext(AppContext);
-useEffect(()=>{
-if(username===null||username===undefined){
-  navigate("/");
-}
-},[username,navigate])
-
+  const { username, category } = useContext(AppContext);
+  useEffect(() => {
+    if (username === null || username === undefined) navigate("/");
+  }, [username, navigate]);
+  const categoryNames = { 19: "Mathematics", 22: "Geography", 18: "Computer", 21: "Sports", 17: "Science & Nature" };
 
   return (
-    <div className="min-h-screen flex items-center justify-center flex-col">
+    <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 py-6 sm:px-8">
+      <header className="mb-8 flex items-center justify-between">
         <Logo />
-
-        <p className="text-white text-md font-extralight">{username}</p>
-      
-    
+        <div className="text-right">
+          <p className="text-xs text-slate-400">Playing as</p>
+          <p className="text-sm font-semibold text-slate-800">{username}</p>
+        </div>
+      </header>
+      <div className="mb-5 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[2px] text-indigo-600">Your challenge</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">{categoryNames[category] || "Quiz time"}</h1>
+      </div>
       <LoadQuestion setQuizQuestions={setQuizQuestions} setQuizAnswers={setQuizAnswers} />
-    </div>
+    </main>
   );
 }
-
 export default QuizQuestion;

@@ -1,65 +1,20 @@
-import { NavLink } from "react-router-dom";
 import { useState } from "react";
-export function Nav({navcolor,children}){
-const [isOpen,setOpen]=useState(false);
-function handleToggle(){
-      setOpen(prev => !prev);
+import { NavLink } from "react-router-dom";
 
-    
-}
-
-    return (<div>
-        <button
-        onClick={handleToggle}
-         className={`${isOpen? "bottom-[-500px]": ""}
-          transition-all
-           cursor-pointer
-           hover:scale-120
-         duration-500 ease-in
-           fixed flex flex-col items-center 
-            bottom-1 right-4
-            w-[40px] h-[40px]`}>
-                <div className={` ${navcolor? "max-sm:bg-black!":""}
-                      w-[100%] duration-500 mb-1.5 h-1.5
-                  rounded-sm
-                 bg-white`}></div>
-               <div className={`${navcolor? "max-sm:bg-black!":""} 
-               w-[70%] h-1 duration-300  
-           
-                rounded-sm bg-white`}></div>
-             <div className={`
-            ${navcolor? "max-sm:bg-black!":""}
-             w-[100%] h-1.5 duration-500 
-              mt-1.5 
-               rounded-sm bg-white`}></div>
-
-             </button>
-             
-             <nav className={`
-          
-    ${isOpen ? "bottom-2 opacity-100" : "bottom-[-300px] opacity-0"}
-             w-[100px] flex
-              flex-col 
-        justify-center items-center
-         transition-w duration-500 ease-in-out
-      fixed  right-4
-        `}>
-
-       {children}
-       
-       
-      <button
-        onClick={handleToggle}
-         className={`
-          backdrop-blur-md
-          rounded-[100%] 
-          transition-all text-white
-           cursor-pointer
-           hover:scale-110
-         duration-500 ease-in
-          bg-red-400
-           hover:text-white hover:font-bold
-            w-[40px] h-[40px]`}>X</button>
-    </nav>
-    </div>)
+export function Nav({ children }) {
+  const [isOpen, setOpen] = useState(false);
+  return (
+    <div className="relative z-30">
+      <button type="button" aria-label={isOpen ? "Close navigation" : "Open navigation"} aria-expanded={isOpen}
+        onClick={() => setOpen((open) => !open)}
+        className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-indigo-200 hover:text-indigo-600">
+        <span className="text-xl leading-none">{isOpen ? "×" : "☰"}</span>
+      </button>
+      {isOpen && <button aria-label="Close menu" className="fixed inset-0 -z-10 cursor-default bg-slate-900/10" onClick={() => setOpen(false)} />}
+      <nav className={`absolute right-0 top-14 flex w-52 origin-top-right flex-col gap-1 rounded-2xl border border-slate-100 bg-white p-2 shadow-xl transition-all duration-150 ${isOpen ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0"}`}>
+        {children || <NavLink to="/about" onClick={() => setOpen(false)} className="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">About Quizuro</NavLink>}
+        {Array.isArray(children) ? children : null}
+      </nav>
+    </div>
+  );
 }

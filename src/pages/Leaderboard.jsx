@@ -1,39 +1,22 @@
 import { useContext } from "react";
 import { AppContext } from "../context/Appcontext";
-import {Logo} from "../components/Logo"
-import {Nav} from "../components/Nav"
+import { Logo } from "../components/Logo";
+import { Nav } from "../components/Nav";
 import { NavLink } from "react-router-dom";
 
-export default function Leaderboard(){
-    const {score}=useContext(AppContext)
-    const {questionLength}=useContext(AppContext)
-    return (<div className="flex flex-col justify-center items-center text-amber-800!">
-        <Logo />
-        <div className="max-w-[800px] max-sm:w-[95%] flex rounded 
-        flex-col justify-center items-center bg-amber-50/70 p-8 max-sm:p-3 gap-4">
-        <h1 className="text-black! font-bold!">Leader Board</h1>
-        <p className="font-bold">Coming Soon...</p>
-        </div>
-
-              
-  <Nav>
-    <NavLink to="/" className="hover:scale-120 
-        transition-all duration-300 ease-in-out
-         w-[100%] bg-[#404e64] rounded-[10px] 
-         my-2 shadow-[0_0_5px_5px_rgba(0,0,0,0.3)] 
-         text-center hover:text-white text-black/80
-         font-bold 
-          hover:bg-blue-950 p-2">Home</NavLink>
-         
-  <NavLink to="/about" className="hover:scale-120 
-        transition-all duration-300 ease-in-out
-         w-[100%] bg-[#404e64] rounded-[10px] 
-         my-2 shadow-[0_0_5px_5px_rgba(0,0,0,0.3)] 
-         text-center hover:text-white text-black/80
-         font-bold 
-          hover:bg-blue-950 p-2">About</NavLink>
-  
-
-  </Nav>
-        </div>)
+export default function Leaderboard() {
+  const { score, questionLength, username } = useContext(AppContext);
+  return (
+    <main className="mx-auto flex min-h-screen w-full max-w-4xl flex-col px-5 py-7 sm:px-8">
+      <header className="mb-10 flex items-center justify-between"><Logo /><Nav><NavLink to="/">Home</NavLink><NavLink to="/about">About</NavLink></Nav></header>
+      <section className="mx-auto w-full max-w-xl rounded-[28px] border border-slate-200 bg-white p-8 text-center shadow-xl shadow-slate-200/60 sm:p-12">
+        <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-amber-50 text-3xl">🏅</span>
+        <p className="mt-5 text-xs font-semibold uppercase tracking-[2px] text-indigo-600">A little friendly competition</p>
+        <h1 className="mt-2 text-3xl font-bold text-slate-900">Leaderboard</h1>
+        <p className="mt-3 text-sm leading-7 text-slate-500">A shared leaderboard is coming soon. For now, celebrate your latest result and keep improving.</p>
+        {score !== null && <div className="mt-7 rounded-2xl bg-indigo-50 p-5"><p className="text-xs text-indigo-500">Your latest attempt · {username}</p><p className="mt-1 text-3xl font-bold text-indigo-800">{score} <span className="text-base font-medium text-indigo-400">/ {questionLength}</span></p></div>}
+        <NavLink to="/" className="mt-7 inline-flex min-h-11 items-center rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700">Take another quiz</NavLink>
+      </section>
+    </main>
+  );
 }
