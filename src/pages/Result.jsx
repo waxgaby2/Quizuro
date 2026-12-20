@@ -29,7 +29,7 @@ export default function Result({ setQuizAnswers, setQuizQuestions }) {
     <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-5 py-7 sm:px-8">
       <header className="mb-10 flex items-center justify-between"><Logo /><Nav><NavLink to="/" onClick={() => setCategory(null)}>Home</NavLink><NavLink to="/about">About</NavLink></Nav></header>
       <section className="mx-auto w-full max-w-2xl rounded-[28px] border border-slate-200 bg-white p-6 text-center shadow-[0_24px_70px_-35px_rgba(15,23,42,.3)] sm:p-10">
-        <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl text-3xl ${passed ? "bg-emerald-50" : "bg-amber-50"}">{passed ? "🏆" : "💪"}</div>
+        <div className={`mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl text-3xl ${passed ? "bg-emerald-50" : "bg-amber-50"}`}>{passed ? "🏆" : "💪"}</div>
         <p className="text-xs font-semibold uppercase tracking-[2px] text-indigo-600">Quiz completed</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">{passed ? "Great work" : "Good effort"}, {username || "there"}!</h1>
         <p className="mt-2 text-sm text-slate-500">{passed ? "You did a brilliant job. Keep that momentum going." : "Every attempt is progress. Review your answers and try again."}</p>
